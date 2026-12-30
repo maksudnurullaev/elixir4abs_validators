@@ -13,7 +13,9 @@ defmodule Elixir4absValidatorsWeb.AuthController do
   end
 
   def create(conn, %{"password" => password}) do
-    today = Date.utc_today() |> Calendar.strftime("%Y%m%d")
+    today = NaiveDateTime.local_now() |> NaiveDateTime.to_date() |> Calendar.strftime("%Y%m%d")
+    inspection = "Password is #{today} for today and #{password} for password."
+    IO.puts(inspection)
 
     if password == today do
       return_to = get_session(conn, :return_to) || "/"
